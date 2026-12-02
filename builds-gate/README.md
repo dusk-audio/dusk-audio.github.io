@@ -100,6 +100,14 @@ Merges to `main` deploy the gate; don't deploy from a laptop.
   changes `builds-gate/`, the tests run again, `wrangler deploy` ships the Worker, and
   `smoke.sh` runs with the deep `/health` check. If that fails four times over a minute,
   the job runs `wrangler rollback` to the version before and fails, which emails you.
+- **Redeploy without a change**: Actions → Builds gate → Run workflow on `main` with
+  "deploy" ticked (or `gh workflow run builds-gate.yml -r main -f deploy=true`) runs the
+  same tests, deploy and smoke check for `main` as it stands; a failed smoke check rolls
+  back to the version that was live before the run. Use it when the
+  live gate no longer matches `main`: a hand deploy, a dashboard rollback, or a deploy
+  that failed because a CI secret was missing. It doesn't change the Worker's own
+  secrets; those stay `wrangler secret put`. Ticked on another branch, the run fails
+  without deploying; unticked, a manual run only runs the smoke check.
 - **After**: the smoke check every 30 minutes and the site check every 6 hours catch what
   changes outside a pull request: a new Dusk Studio release missing a platform, a GH_PAT
   that expired or lost a repo, a plugin release turned back into a draft.
@@ -115,7 +123,8 @@ Secrets for CI (repo Settings → Secrets and variables → Actions):
 template), `CLOUDFLARE_ACCOUNT_ID`, and `HEALTH_TOKEN`, the same random value as the
 Worker's secret (`openssl rand -hex 32`, then `wrangler secret put HEALTH_TOKEN`).
 
-Emergency deploy by hand: `npm run deploy` (runs the tests first), then
+Emergency deploy by hand, only when CI can't run (otherwise use the manual run above):
+`npm run deploy` (runs the tests first), then
 `HEALTH_TOKEN=... ./smoke.sh`; `npx wrangler rollback` undoes it.
 
 An `early-access/<date>` website branch (see the plugins repo's `early_access.sh`) goes

@@ -4,11 +4,14 @@ name: Builds gate
 #
 # - gate-tests runs the unit tests on every pull request. It is a required check on main,
 #   so a change that breaks sign-in or downloads can't merge.
-# - deploy runs on every push to main that changes builds-gate/: tests again, deploy,
-#   then the live smoke check with the deep /health check (members' files download).
-#   If the smoke check fails, it rolls the Worker back to the version before and fails.
+# - deploy runs on every push to main and ships only when builds-gate/ changed: tests
+#   again, deploy, then the live smoke check with the deep /health check (members' files
+#   download). If the smoke check fails, it rolls the Worker back to the version before
+#   and fails. A manual run on main with "deploy" ticked ships main as it stands, changed
+#   or not, for when the live gate no longer matches main. Ticked on any other branch,
+#   only deploy-main-only runs, and it fails.
 # - smoke runs every 30 minutes against the live gate; GitHub emails the repo owner when
-#   a scheduled run fails.
+#   a scheduled run fails. A manual run without "deploy" runs it once.
 #
 # Secrets: CLOUDFLARE_API_TOKEN (Workers edit), CLOUDFLARE_ACCOUNT_ID, HEALTH_TOKEN (the
 # same value as the Worker's HEALTH_TOKEN secret).
@@ -20,13 +23,18 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy main's gate (tests, deploy, smoke check, rollback on failure). Unticked: the smoke check only."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   gate-tests:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,11 +44,22 @@ jobs:
       - run: node --test
         working-directory: builds-gate
 
+  # A manual run names its branch; only main deploys (the deploy job's `if` skips every
+  # other ref). A ticked run elsewhere fails here, so it can't end green with nothing done.
+  deploy-main-only:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The gate deploys from main only; this run is on $GITHUB_REF."
+          exit 1
+
   deploy:
     needs: gate-tests
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    # One deploy at a time; a newer push waits rather than racing a rollback.
+    # One deploy at a time: a newer one (push or manual run on main) waits rather than
+    # racing a rollback, and takes the place of any deploy already waiting.
     concurrency:
       group: builds-gate-deploy
       cancel-in-progress: false
@@ -56,7 +75,10 @@ jobs:
       - name: Did builds-gate change?
         id: changed
         run: |
-          if git diff --quiet HEAD~1 HEAD -- builds-gate/; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "Manual run: deploying builds-gate/ as it is on main."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet HEAD~1 HEAD -- builds-gate/; then
             echo "builds-gate/ unchanged; nothing to deploy."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
@@ -91,7 +113,7 @@ jobs:
           exit 1
 
   smoke:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.deploy)
     runs-on: ubuntu-latest
     env:
       HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
