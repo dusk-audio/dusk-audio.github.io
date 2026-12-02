@@ -4,7 +4,7 @@ title: Multi-Comp
 slug: multi-comp
 tagline: Multi-mode dynamics compressor
 description: Professional multi-mode compressor with 7 compression styles plus 4-band multiband compression. Free VST3, LV2, and AU plugin for Linux, Windows, and macOS.
-version: "1.3.9"
+version: "1.3.10"
 screenshot: /assets/images/plugins/multi-comp-screenshot.webp
 
 features:
@@ -39,6 +39,17 @@ requirements:
   - "Sample rates: 44.1kHz to 192kHz"
 
 changelog:
+  - version: "1.3.10"
+    date: "2026-12-02"
+    changes:
+      - "AU, CLAP and LV2, and VST3 when the host enables the sidechain input: the seven single-band modes now oversample and follow the Mix knob. With that input enabled (always, in AU, CLAP and LV2), 1.3.9 skipped oversampling, played 100% wet whatever Mix said, and at 2x and 4x ran attack, release and internal filters at half the set speed and frequency (a quarter at 4x). These sessions sound different now; VST3 sessions without a sidechain input are unchanged"
+      - "A non-finite or extreme input sample (NaN, infinity, or about +60 dBFS and above) is replaced by silence for that sample only, on the main and sidechain inputs and in bypass; such samples could leave seven of the eight modes putting out invalid (NaN) audio until the plugin was reset (#426)"
+      - "Vintage FET, Vintage VCA (Bus) and Studio FET no longer break on a single sample far above full scale (from about +41 dBFS, depending on mode and settings), which could also leave the output invalid until the plugin was reset; the fix engages only at extreme drive, where the output is at its hard limit either way"
+      - "An enabled sidechain input is no longer processed as programme: the meters and Auto Makeup no longer count it, CLAP hosts no longer get their sidechain buffer overwritten, and on a mono track a routed key no longer ducks the track with External Sidechain off or leaks into the output in Mid-Side"
+      - "Stereo track keyed by a mono source: the compressor now follows the key alone at every Link setting and in Multiband (1.3.9 also read an uninitialised right key channel, which at the default Stereo Link could key both channels); in Mid-Side the mid detector gets the whole key, and SC Listen plays the key on both sides"
+      - "Mono track keyed by a stereo source: both key channels are filtered and the louder one drives the compressor (in Multiband, the louder per band); SC Listen plays (L + R) / 2 instead of the filtered left channel only"
+      - "Multiband in Mid-Side with External Sidechain on: the bands are keyed by the key's own mid and side, as in the other modes (a mono key keys the mid only); they used to follow the key's left and right channels, and with a mono key the side bands read uninitialised memory"
+      - "With SC Listen on, the output meter shows the level Listen plays instead of the sidechain input level"
   - version: "1.3.9"
     date: "2026-10-30"
     changes:

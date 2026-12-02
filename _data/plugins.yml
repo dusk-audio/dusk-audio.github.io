@@ -44,7 +44,7 @@
     Professional dynamics control, completely free.
   status: released
   featured: true
-  version: 1.3.9
+  version: 1.3.10
   released: "2026-01-03"
 - name: Spectrum Analyzer
   slug: spectrum-analyzer
