@@ -4,7 +4,7 @@ title: Multi-Comp
 slug: multi-comp
 tagline: Multi-mode dynamics compressor
 description: Professional multi-mode compressor with 7 compression styles plus 4-band multiband compression. Free VST3, LV2, and AU plugin for Linux, Windows, and macOS.
-version: "1.3.10"
+version: "1.3.11"
 screenshot: /assets/images/plugins/multi-comp-screenshot.webp
 
 features:
@@ -39,6 +39,11 @@ requirements:
   - "Sample rates: 44.1kHz to 192kHz"
 
 changelog:
+  - version: "1.3.11"
+    date: "2026-12-09"
+    changes:
+      - "Fix CLAP delay compensation when changing compressor mode or lookahead, including edits made while bypassed (#458). Audio stays aligned while the host prepares the new delay."
+      - "The global and Digital lookahead controls now deliver the full 10 ms at their maximum setting."
   - version: "1.3.10"
     date: "2026-12-02"
     changes:
