@@ -4,7 +4,7 @@ title: Multi-Q
 slug: multi-q
 tagline: Digital, British console, and tube EQ in one plugin
 description: Three professional EQs in one plugin. Modern parametric with dynamics, classic British console, and vintage passive tube EQ. Free VST3, LV2, and AU plugin.
-version: "0.10.10"
+version: "0.10.11"
 screenshot: /assets/images/plugins/multi-q-digital.webp
 gallery:
   - src: /assets/images/plugins/multi-q-digital.webp
@@ -43,6 +43,16 @@ requirements:
   - "Sample rates: 44.1kHz to 192kHz"
 
 changelog:
+  - version: "0.10.11"
+    date: "2026-12-13"
+    changes:
+      - "CLAP: REAPER no longer auto-mutes Multi-Q when you reopen a project, and Multi-Q reports its latency once it is ready (#467)"
+      - "Multi-Q clears its filters and delay lines when the host resets it, so nothing from the previous run is heard"
+      - "Band dynamics follow both channels: the louder one sets the reduction for both. Before, a band followed only the right channel, so a signal loud only on the left was not turned down, and a band routed to Left had no dynamics at all"
+      - "Dynamics Detection Mode RMS now works: it follows the band's average level over about 10 ms. Before, the setting had no effect and every band used Peak"
+      - "Band dynamics update every half millisecond instead of once per host buffer, so the amount of reduction no longer depends on your buffer size"
+      - "No click when the host restarts or reactivates Multi-Q after a band's dynamics had been reducing gain"
+      - "Manual: Dynamic EQ ranges corrected; Dynamics Detection Mode and the stereo behavior are described"
   - version: "0.10.10"
     date: "2026-11-15"
     changes:
