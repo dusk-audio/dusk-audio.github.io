@@ -4,7 +4,7 @@ title: TapeMachine 2
 slug: tapemachine-2
 tagline: Two-machine analog tape emulation
 description: The next-generation Dusk Audio tape engine with two modeled machines, Swiss and American, featuring anti-aliased saturation, per-speed head bump and HF response, wow & flutter, repro EQ, and machine-authentic front-panel toggles. Free AU, VST3, CLAP, and LV2 plugin for Linux, Windows, and macOS.
-version: "1.0.13"
+version: "1.0.14"
 screenshot: /assets/images/plugins/tapemachine-2-screenshot.webp
 gallery:
   - src: /assets/images/plugins/tapemachine-2-screenshot.webp
@@ -48,6 +48,20 @@ requirements:
   - "Sample rates: 44.1 kHz to 192 kHz"
 
 changelog:
+  - version: "1.0.14"
+    date: "2026-12-05"
+    changes:
+      - "Bypass and the Thru path are now a morph of about 45 ms, as on the tape machines this plugin models, with no click and no gap"
+      - "The plugin reports the same latency when bypassed or on Thru (87 samples at 44.1 and 48 kHz), so a bypassed instance stays in time with the rest of the session and the host has nothing to re-align"
+      - "The reported latency is now the real delay of every signal path, to the sample, so a parallel copy of a track stays in step with the processed one"
+      - "Signal Path changes are smoother, and a change reversed before it finishes turns round where it stands"
+      - "Changing the tape type is now a morph too, as is dropping Input by more than 2 dB at once with Gain Link on (was 6 dB); with Gain Link off, Input and Output move smoothly without restarting the tape path"
+      - "Factory presets are recalibrated against the tape machines they model: playback level, harmonic response and idle noise"
+      - "Sessions saved with earlier versions reopen with the settings they were saved with and do not pick up the new preset calibration (load the preset again to hear it); sessions saved with 1.0.0 also no longer pick up settings added in 1.0.1"
+      - "Turning the Lowpass up to its open end no longer clicks"
+      - "Lower CPU use"
+      - "User presets can now be saved on drives without hard links (FAT32, exFAT), and the hidden ._ files macOS leaves there no longer appear as presets"
+      - "Manual: describes the bypass and Thru morph, the latency in bypass and the new preset-change behaviour"
   - version: "1.0.13"
     date: "2026-11-20"
     changes:
