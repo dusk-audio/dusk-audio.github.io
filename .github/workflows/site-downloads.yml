@@ -29,4 +29,5 @@ jobs:
       - run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - run: bundle exec ruby .github/scripts/check-multi-comp-2.rb
       - run: .github/scripts/check-downloads.sh _site
