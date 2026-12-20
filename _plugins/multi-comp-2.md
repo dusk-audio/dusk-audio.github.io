@@ -40,6 +40,13 @@ requirements:
   - "Sample rates: 44.1 kHz to 192 kHz"
 
 changelog:
+  - version: "1.0.0"
+    date: "2027-01-03"
+    changes:
+      - "First release with six modeled compressors, Digital and four-band Multiband."
+      - "Use an external sidechain, listen to the key signal and adjust its EQ in any mode."
+      - "Set lookahead in Digital and Multiband, or use Adaptive Release in Digital."
+      - "Install alongside the original Multi-Comp to keep existing sessions unchanged."
 ---
 
 Multi-Comp 2 is the successor to Multi-Comp. It has its own plugin identity, so both can be installed side by side; keep the original for projects that already use it.
