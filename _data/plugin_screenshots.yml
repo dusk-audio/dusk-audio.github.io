@@ -261,8 +261,10 @@ ring-out:
     height: 600
     sha256: 91e1b78e61e8777df2984a9543c3119c2b62cd9a0fcbc10617e3cae5813fa7d4
 multi-comp-2:
-  # In development: a pre-release capture, not a published binary. Add version,
-  # captured, platform, format and release when Multi-Comp 2 ships.
+  # Captured on November 7, 2026 from a development build, not the published
+  # 1.0.0 binary. It shows the same OPTO face as Figure 1 of the 1.0.0 manual.
+  # Replace with a capture of the release download, then add version, captured,
+  # platform, format and release as for the other entries.
   images:
   - path: /assets/images/plugins/multi-comp-2-screenshot.webp
     width: 2240
