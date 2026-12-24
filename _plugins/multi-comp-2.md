@@ -41,7 +41,7 @@ requirements:
 
 changelog:
   - version: "1.0.0"
-    date: "2027-01-03"
+    date: "2027-01-07"
     changes:
       - "First release with six modeled compressors, Digital and four-band Multiband."
       - "Use an external sidechain, listen to the key signal and adjust its EQ in any mode."
