@@ -188,8 +188,10 @@
     FET Blue, VCA, Bus, and Studio VCA are matched to measurements of reference
     units; Digital and 4-band Multiband are our own designs. Ships alongside the
     original Multi-Comp. Completely free.
-  status: in-dev
-  featured: false
+  status: released
+  featured: true
+  version: 1.0.0
+  released: "2027-01-07"
 - name: Sunset Circuits
   slug: sunset-circuits
   generation: current
