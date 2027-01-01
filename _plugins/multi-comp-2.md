@@ -40,6 +40,13 @@ requirements:
   - "Sample rates: 44.1 kHz to 192 kHz"
 
 changelog:
+  - version: "1.0.0"
+    date: "2027-01-15"
+    changes:
+      - "First release with six modeled compressors, Digital and four-band Multiband."
+      - "Use an external sidechain, listen to the key signal and adjust its EQ in any mode."
+      - "Set lookahead in Digital and Multiband, or use Adaptive Release in Digital."
+      - "Install alongside the original Multi-Comp to keep existing sessions unchanged."
 ---
 
 Multi-Comp 2 is the successor to Multi-Comp. It has its own plugin identity, so both can be installed side by side; keep the original for projects that already use it.
@@ -86,7 +93,9 @@ With Lookahead at zero, Multi-Comp 2 reports the same latency in every mode (73 
 
 ## Switching Modes
 
-Changing the mode, the Oversampling setting, or FET Black's All button while audio plays fades the output out, makes the change in silence, and fades it back in, all within a few milliseconds. A switch does not jump, click, or replay audio from before it.
+Changing the mode, the Oversampling setting, or FET Black's All button while audio plays fades the output out, makes the change in silence, and fades it back in, so it does not click or replay audio from before it. An Oversampling change takes a few milliseconds. After a mode change or FET Black's All, the compressed signal stays silent until its gain reduction has caught up: about 5 ms where the mode reduces nothing, and up to about 40 ms where it reduces a lot. The dry share of Mix is back sooner.
+
+With an Attack of 30 ms or more, on some bass notes, or with a slow Release, the new mode can still start above its settled level, so avoid automating the mode under exposed material.
 
 ## Metering
 
@@ -140,6 +149,18 @@ LV2:  ~/Library/Audio/Plug-Ins/LV2/multi-comp-2.lv2
 VST3: C:\Program Files\Common Files\VST3\multi-comp-2.vst3
 CLAP: C:\Program Files\Common Files\CLAP\multi-comp-2.clap
 ```
+
+### When macOS or Windows blocks the plugin
+
+The downloads are not signed, and the macOS version is not notarized. macOS blocks a copy downloaded with a browser when your host first loads it. After copying the plugin to its folder, clear the mark in Terminal before you start the host, for example:
+
+```
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/multi-comp-2.vst3
+```
+
+Or let the host try once, then open System Settings, Privacy & Security, scroll down to Security and click Open Anyway. Restart the host afterwards and let it scan again.
+
+On Windows 11, Smart App Control may block the plugin where it is switched on. The manual explains what you can do.
 
 ## Open Source
 
